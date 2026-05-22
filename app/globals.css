@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-display: "Orbitron", monospace;
+  --font-body: "DM Sans", sans-serif;
+
+  --color-cyan-glow: #00c8ff;
+  --color-purple-glow: #9600ff;
+  --color-blue-deep: #0a0a1a;
+  --color-void: #000005;
+
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-warp: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --duration-slow: 1.2s;
+  --duration-slower: 1.8s;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
+  /* hapus: height: 100%; */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000005;
+  color: #ffffff;
+  font-family: var(--font-body);
+  min-height: 100vh;   /* ← ganti dari height: 100% */
+  cursor: none;
+  overflow-y: scroll;
+}
+
+::selection {
+  background: rgba(0, 200, 255, 0.2);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+}
+
+.neon-text-cyan {
+  text-shadow:
+    0 0 10px rgba(0, 200, 255, 0.8),
+    0 0 30px rgba(0, 200, 255, 0.4),
+    0 0 60px rgba(0, 200, 255, 0.2);
+}
+
+.neon-text-purple {
+  text-shadow:
+    0 0 10px rgba(150, 0, 255, 0.8),
+    0 0 30px rgba(150, 0, 255, 0.4),
+    0 0 60px rgba(150, 0, 255, 0.2);
+}
+
+.neon-border {
+  box-shadow:
+    0 0 10px rgba(0, 200, 255, 0.3),
+    inset 0 0 10px rgba(0, 200, 255, 0.05);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes char-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotateX(-40deg);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+    filter: blur(0px);
+  }
 }
